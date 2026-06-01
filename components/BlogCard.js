@@ -1,17 +1,21 @@
 import React from "react";
-import { View, Text, Image, StyleSheet, Pressable } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import RemoteImage from "./RemoteImage";
 
 const BlogCard = ({ title, description, category, date, image, onPress }) => (
-    <Pressable style={({ pressed }) => [styles.card, pressed && styles.pressed]} onPress={onPress}>
-      {image && <Image source={image} style={styles.image} />}
-      <View style={styles.body}>
+  <View style={styles.card}>
+    <RemoteImage source={image} style={styles.image} fallbackStyle={styles.imageFallback} />
+    <View style={styles.body}>
       <Text style={styles.category}>{category}</Text>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.description} numberOfLines={3}>{description}</Text>
       <Text style={styles.date}>{date}</Text>
-      <Text style={styles.buttonText}>Lees meer</Text>
-      </View>
-    </Pressable>
+      <Pressable style={({ pressed }) => [styles.button, pressed && styles.pressed]} onPress={onPress}>
+        <Text style={styles.buttonText}>Lees meer</Text>
+      </Pressable>
+    </View>
+  </View>
 );
 
 const styles = StyleSheet.create({
@@ -32,6 +36,9 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: 190,
+  },
+  imageFallback: {
+    backgroundColor: "#e8f2d8",
   },
   body: {
     padding: 16,
@@ -59,11 +66,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 10,
   },
+  button: {
+    alignItems: "center",
+    backgroundColor: "#7aaa25",
+    borderRadius: 6,
+    marginTop: 12,
+    paddingVertical: 11,
+  },
   buttonText: {
-    color: "#7aaa25",
+    color: "#fff",
     fontSize: 16,
     fontWeight: "800",
-    marginTop: 10,
   },
 });
 

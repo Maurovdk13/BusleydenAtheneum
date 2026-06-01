@@ -1,12 +1,14 @@
 import { StatusBar } from "expo-status-bar";
-import { Image, ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
+
+import RemoteImage from "../components/RemoteImage";
 
 const BlogDetail = ({ route }) => {
   const { title, intro, image, content, category, date } = route.params;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {image && <Image source={image} style={styles.image} />}
+      <RemoteImage source={image} style={styles.image} fallbackStyle={styles.imageFallback} />
       <Text style={styles.category}>{category}</Text>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.date}>{date}</Text>
@@ -37,6 +39,9 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },
     elevation: 5,
+  },
+  imageFallback: {
+    backgroundColor: "#e8f2d8",
   },
   category: {
     color: "#7aaa25",

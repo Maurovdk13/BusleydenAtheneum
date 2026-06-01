@@ -1,9 +1,11 @@
 import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import RemoteImage from "./RemoteImage";
 
 const StudyCard = ({ title, description, focus, campus, level, image }) => (
   <View style={styles.card}>
-    {image && <Image source={image} style={styles.image} />}
+    <RemoteImage source={image} style={styles.image} fallbackStyle={styles.imageFallback} />
     <View style={styles.body}>
       <Text style={styles.eyebrow}>{level}</Text>
       <Text style={styles.title}>{title}</Text>
@@ -38,6 +40,9 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: 170,
+  },
+  imageFallback: {
+    backgroundColor: "#e8f2d8",
   },
   body: {
     padding: 16,

@@ -28,7 +28,7 @@ const stripHtml = (value = "") => value.replace(/<[^>]*>/g, "").replace(/\s+/g, 
 
 const euroPrice = (sku) => ((sku?.fieldData?.price?.value || 0) / 100);
 
-const imageSource = (url) => (url ? { uri: url } : null);
+const imageSource = (url) => url || null;
 
 const request = async (path) => {
   if (!token) {

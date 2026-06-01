@@ -1,12 +1,14 @@
 import { StatusBar } from "expo-status-bar";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+
+import RemoteImage from "../components/RemoteImage";
 
 const CampusDetail = ({ route }) => {
   const { title, description, image, address, focus = [], color = "#7aaa25" } = route.params;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {image && <Image source={image} style={styles.image} />}
+      <RemoteImage source={image} style={styles.image} fallbackStyle={styles.imageFallback} />
       <View style={[styles.colorLine, { backgroundColor: color }]} />
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{address}</Text>
@@ -49,6 +51,9 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },
     elevation: 5,
+  },
+  imageFallback: {
+    backgroundColor: "#e8f2d8",
   },
   colorLine: {
     borderRadius: 999,
